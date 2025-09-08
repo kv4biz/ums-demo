@@ -70,15 +70,13 @@ function AppContent() {
       case "dashboard":
         return <DashboardScreen />;
       case "enrollment":
-        return <EnrollmentScreen onOpenDialog={openDialog} />;
+        return <EnrollmentScreen />;
       case "grades":
         return <GradesScreen />;
       case "schedule":
         return <ScheduleScreen />;
       case "attendance":
         return <AttendanceScreen />;
-      case "assignments":
-        return <AssignmentsScreen onOpenDialog={openDialog} />;
       case "library":
         return <LibraryScreen />;
       case "payments":

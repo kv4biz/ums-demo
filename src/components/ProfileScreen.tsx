@@ -1,162 +1,158 @@
-import React, { useState } from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
-import { Button } from './ui/button';
-import { Input } from './ui/input';
-import { Label } from './ui/label';
-import { Badge } from './ui/badge';
-import { Switch } from './ui/switch';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
-import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
-import { Separator } from './ui/separator';
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from './ui/dialog';
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from './ui/alert-dialog';
-import { 
-  User, 
-  Mail, 
-  Phone, 
-  MapPin, 
-  Calendar, 
-  Bell, 
-  Shield, 
-  Eye, 
-  Lock,
-  Edit,
-  Save,
-  Camera
-} from 'lucide-react';
+import React, { useState } from "react";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./ui/card";
+import { Button } from "./ui/button";
+import { Input } from "./ui/input";
+import { Label } from "./ui/label";
+import { Badge } from "./ui/badge";
+import { Switch } from "./ui/switch";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
+import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
+import { Separator } from "./ui/separator";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "./ui/dialog";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "./ui/alert-dialog";
+import { Mail, Phone, MapPin, Bell, Shield, Eye, Lock, Edit, Save, Camera } from "lucide-react";
 
 export function ProfileScreen() {
   const [isEditing, setIsEditing] = useState(false);
   const [showPasswordDialog, setShowPasswordDialog] = useState(false);
   const [showConfirmDialog, setShowConfirmDialog] = useState(false);
-  const [confirmAction, setConfirmAction] = useState('');
+  const [confirmAction, setConfirmAction] = useState("");
   const [passwordData, setPasswordData] = useState({
-    oldPassword: '',
-    newPassword: '',
-    confirmPassword: ''
+    oldPassword: "",
+    newPassword: "",
+    confirmPassword: "",
   });
 
   const [profileData, setProfileData] = useState({
-    firstName: 'John',
-    lastName: 'Adebayo',
-    email: 'john.adebayo@ums.edu.ng',
-    phone: '+234 803 123 4567',
-    studentId: 'UMS/CS/2022/001',
-    major: 'Computer Science',
-    level: '200',
-    gpa: '3.85',
-    expectedGraduation: 'July 2026',
-    address: '123 Student Hostel, University of Maiduguri, Borno State',
-    emergencyContact: 'Mrs. Adebayo Fatima - +234 802 987 6543'
+    firstName: "John",
+    lastName: "Adebayo",
+    email: "john.adebayo@ums.edu.ng",
+    phone: "+234 803 123 4567",
+    studentId: "UMS/CS/2022/001",
+    major: "Computer Science",
+    level: "200",
+    gpa: "3.85",
+    expectedGraduation: "July 2026",
+    address: "123 Student Hostel, University of Maiduguri, Borno State",
+    emergencyContact: "Mrs. Adebayo Fatima - +234 802 987 6543",
   });
 
   const [notifications, setNotifications] = useState({
     emailAssignments: true,
     emailGrades: true,
-    emailAnnouncements: true
+    emailAnnouncements: true,
   });
 
   const [privacy, setPrivacy] = useState({
     profileVisible: true,
     gradesVisible: false,
     scheduleVisible: true,
-    contactVisible: false
+    contactVisible: false,
   });
 
   // Academic history with Nigerian university course structure
   const academicHistory = [
     {
-      semester: 'First Semester 2023/2024',
-      level: '200L',
+      semester: "Second Semester 2023/2024",
+      level: "200L",
+      credits: 19,
+      gpa: "Awaiting",
+      courses: [
+        { code: "GST202", title: "Peace & Conflict Resolution", units: 2, grade: "Pending" },
+        { code: "MTH202", title: "Mathematical Methods II", units: 3, grade: "Pending" },
+        { code: "CSC202", title: "Computer Programming II (OOP)", units: 3, grade: "Pending" },
+        { code: "CSC204", title: "Data Structures & Algorithms", units: 3, grade: "Pending" },
+        { code: "CSC206", title: "Computer Organization & Architecture", units: 3, grade: "Pending" },
+        { code: "CSC208", title: "Operating Systems", units: 3, grade: "Pending" },
+        { code: "STA222", title: "Probability II / Statistics", units: 2, grade: "Pending" },
+      ],
+    },
+    {
+      semester: "First Semester 2023/2024",
+      level: "200L",
       credits: 19,
       gpa: 3.8,
       courses: [
-        { code: 'GST201', title: 'Use of English III', units: 2, grade: 'A' },
-        { code: 'MTH201', title: 'Mathematical Methods I', units: 3, grade: 'A' },
-        { code: 'CSC201', title: 'Computer Programming I', units: 3, grade: 'A' },
-        { code: 'CSC203', title: 'Discrete Structures', units: 3, grade: 'B+' },
-        { code: 'CSC205', title: 'Digital Logic Design', units: 3, grade: 'A' },
-        { code: 'CSC207', title: 'Introduction to File Processing', units: 2, grade: 'A' },
-        { code: 'STA221', title: 'Probability I', units: 3, grade: 'B+' }
-      ]
+        { code: "GST201", title: "Use of English III", units: 2, grade: "A" },
+        { code: "MTH201", title: "Mathematical Methods I", units: 3, grade: "A" },
+        { code: "CSC201", title: "Computer Programming I", units: 3, grade: "A" },
+        { code: "CSC203", title: "Discrete Structures", units: 3, grade: "B+" },
+        { code: "CSC205", title: "Digital Logic Design", units: 3, grade: "A" },
+        { code: "CSC207", title: "Introduction to File Processing", units: 2, grade: "A" },
+        { code: "STA221", title: "Probability I", units: 3, grade: "B+" },
+      ],
     },
+
     {
-      semester: 'Second Semester 2023/2024',
-      level: '200L',
-      credits: 19,
-      gpa: 'Awaiting',
-      courses: [
-        { code: 'GST202', title: 'Peace & Conflict Resolution', units: 2, grade: 'Pending' },
-        { code: 'MTH202', title: 'Mathematical Methods II', units: 3, grade: 'Pending' },
-        { code: 'CSC202', title: 'Computer Programming II (OOP)', units: 3, grade: 'Pending' },
-        { code: 'CSC204', title: 'Data Structures & Algorithms', units: 3, grade: 'Pending' },
-        { code: 'CSC206', title: 'Computer Organization & Architecture', units: 3, grade: 'Pending' },
-        { code: 'CSC208', title: 'Operating Systems', units: 3, grade: 'Pending' },
-        { code: 'STA222', title: 'Probability II / Statistics', units: 2, grade: 'Pending' }
-      ]
-    },
-    {
-      semester: 'Second Semester 2022/2023',
-      level: '100L',
+      semester: "Second Semester 2022/2023",
+      level: "100L",
       credits: 18,
       gpa: 3.7,
       courses: [
-        { code: 'GST102', title: 'Use of English II', units: 2, grade: 'A' },
-        { code: 'GST108', title: 'Nigerian Peoples & Culture', units: 2, grade: 'A' },
-        { code: 'MTH102', title: 'Elementary Mathematics II', units: 3, grade: 'B+' },
-        { code: 'PHY102', title: 'General Physics II', units: 3, grade: 'B+' },
-        { code: 'CHM102', title: 'General Chemistry II', units: 3, grade: 'B' },
-        { code: 'CSC102', title: 'Introduction to Problem Solving', units: 3, grade: 'A' },
-        { code: 'CSC103', title: 'Computer Hardware & Software', units: 2, grade: 'A' }
-      ]
+        { code: "GST102", title: "Use of English II", units: 2, grade: "A" },
+        { code: "GST108", title: "Nigerian Peoples & Culture", units: 2, grade: "A" },
+        { code: "MTH102", title: "Elementary Mathematics II", units: 3, grade: "B+" },
+        { code: "PHY102", title: "General Physics II", units: 3, grade: "B+" },
+        { code: "CHM102", title: "General Chemistry II", units: 3, grade: "B" },
+        { code: "CSC102", title: "Introduction to Problem Solving", units: 3, grade: "A" },
+        { code: "CSC103", title: "Computer Hardware & Software", units: 2, grade: "A" },
+      ],
     },
     {
-      semester: 'First Semester 2022/2023',
-      level: '100L',
+      semester: "First Semester 2022/2023",
+      level: "100L",
       credits: 19,
       gpa: 3.6,
       courses: [
-        { code: 'GST101', title: 'Use of English I', units: 2, grade: 'A' },
-        { code: 'GST103', title: 'Philosophy & Logic', units: 2, grade: 'B+' },
-        { code: 'MTH101', title: 'Elementary Mathematics I', units: 3, grade: 'B+' },
-        { code: 'PHY101', title: 'General Physics I', units: 3, grade: 'B' },
-        { code: 'CHM101', title: 'General Chemistry I', units: 3, grade: 'B' },
-        { code: 'CSC101', title: 'Introduction to Computer Science', units: 3, grade: 'A' },
-        { code: 'STA111', title: 'Introduction to Statistics', units: 3, grade: 'B+' }
-      ]
-    }
+        { code: "GST101", title: "Use of English I", units: 2, grade: "A" },
+        { code: "GST103", title: "Philosophy & Logic", units: 2, grade: "B+" },
+        { code: "MTH101", title: "Elementary Mathematics I", units: 3, grade: "B+" },
+        { code: "PHY101", title: "General Physics I", units: 3, grade: "B" },
+        { code: "CHM101", title: "General Chemistry I", units: 3, grade: "B" },
+        { code: "CSC101", title: "Introduction to Computer Science", units: 3, grade: "A" },
+        { code: "STA111", title: "Introduction to Statistics", units: 3, grade: "B+" },
+      ],
+    },
   ];
 
   const handleSave = () => {
-    setConfirmAction('edit profile');
+    setConfirmAction("edit profile");
     setShowConfirmDialog(true);
   };
 
   const handlePasswordChange = () => {
     if (passwordData.newPassword !== passwordData.confirmPassword) {
-      alert('New passwords do not match');
+      alert("New passwords do not match");
       return;
     }
-    setConfirmAction('change password');
+    setConfirmAction("change password");
     setShowPasswordDialog(false);
     setShowConfirmDialog(true);
   };
 
   const handleRevokeSession = () => {
-    setConfirmAction('revoke active session');
+    setConfirmAction("revoke active session");
     setShowConfirmDialog(true);
   };
 
   const confirmChanges = () => {
     // Here you would implement the actual save/change logic
-    console.log('Confirming:', confirmAction);
+    console.log("Confirming:", confirmAction);
     setShowConfirmDialog(false);
-    if (confirmAction === 'edit profile') {
+    if (confirmAction === "edit profile") {
       setIsEditing(false);
     }
-    if (confirmAction === 'change password') {
-      setPasswordData({ oldPassword: '', newPassword: '', confirmPassword: '' });
+    if (confirmAction === "change password") {
+      setPasswordData({ oldPassword: "", newPassword: "", confirmPassword: "" });
     }
   };
 
@@ -167,10 +163,7 @@ export function ProfileScreen() {
           <h1>Profile & Settings</h1>
           <p className="text-muted-foreground">Manage your account information and preferences</p>
         </div>
-        <Button 
-          onClick={() => isEditing ? handleSave() : setIsEditing(true)}
-          variant={isEditing ? "default" : "outline"}
-        >
+        <Button onClick={() => (isEditing ? handleSave() : setIsEditing(true))} variant={isEditing ? "default" : "outline"}>
           {isEditing ? (
             <>
               <Save className="h-4 w-4 mr-2" />
@@ -206,7 +199,8 @@ export function ProfileScreen() {
                   <Avatar className="h-32 w-32">
                     <AvatarImage src="/placeholder-avatar.jpg" />
                     <AvatarFallback className="text-2xl">
-                      {profileData.firstName[0]}{profileData.lastName[0]}
+                      {profileData.firstName[0]}
+                      {profileData.lastName[0]}
                     </AvatarFallback>
                   </Avatar>
                   {isEditing && (
@@ -216,7 +210,9 @@ export function ProfileScreen() {
                   )}
                 </div>
                 <div className="text-center">
-                  <h3>{profileData.firstName} {profileData.lastName}</h3>
+                  <h3>
+                    {profileData.firstName} {profileData.lastName}
+                  </h3>
                   <p className="text-muted-foreground">{profileData.major}</p>
                   <Badge variant="secondary" className="mt-2">
                     {profileData.level} Level • {profileData.studentId}
@@ -238,7 +234,7 @@ export function ProfileScreen() {
                       <Input
                         id="firstName"
                         value={profileData.firstName}
-                        onChange={(e) => setProfileData(prev => ({ ...prev, firstName: e.target.value }))}
+                        onChange={(e) => setProfileData((prev) => ({ ...prev, firstName: e.target.value }))}
                         disabled={!isEditing}
                       />
                     </div>
@@ -247,7 +243,7 @@ export function ProfileScreen() {
                       <Input
                         id="lastName"
                         value={profileData.lastName}
-                        onChange={(e) => setProfileData(prev => ({ ...prev, lastName: e.target.value }))}
+                        onChange={(e) => setProfileData((prev) => ({ ...prev, lastName: e.target.value }))}
                         disabled={!isEditing}
                       />
                     </div>
@@ -261,7 +257,7 @@ export function ProfileScreen() {
                         id="email"
                         type="email"
                         value={profileData.email}
-                        onChange={(e) => setProfileData(prev => ({ ...prev, email: e.target.value }))}
+                        onChange={(e) => setProfileData((prev) => ({ ...prev, email: e.target.value }))}
                         disabled={!isEditing}
                         className="flex-1"
                       />
@@ -275,7 +271,7 @@ export function ProfileScreen() {
                       <Input
                         id="phone"
                         value={profileData.phone}
-                        onChange={(e) => setProfileData(prev => ({ ...prev, phone: e.target.value }))}
+                        onChange={(e) => setProfileData((prev) => ({ ...prev, phone: e.target.value }))}
                         disabled={!isEditing}
                         className="flex-1"
                       />
@@ -289,7 +285,7 @@ export function ProfileScreen() {
                       <Input
                         id="address"
                         value={profileData.address}
-                        onChange={(e) => setProfileData(prev => ({ ...prev, address: e.target.value }))}
+                        onChange={(e) => setProfileData((prev) => ({ ...prev, address: e.target.value }))}
                         disabled={!isEditing}
                         className="flex-1"
                       />
@@ -301,7 +297,7 @@ export function ProfileScreen() {
                     <Input
                       id="emergency"
                       value={profileData.emergencyContact}
-                      onChange={(e) => setProfileData(prev => ({ ...prev, emergencyContact: e.target.value }))}
+                      onChange={(e) => setProfileData((prev) => ({ ...prev, emergencyContact: e.target.value }))}
                       disabled={!isEditing}
                     />
                   </div>
@@ -317,10 +313,6 @@ export function ProfileScreen() {
               <CardHeader>
                 <div className="flex items-center justify-between">
                   <CardTitle>Academic Information</CardTitle>
-                  <Button variant="outline" size="sm" disabled>
-                    <Edit className="h-4 w-4 mr-2" />
-                    Edit
-                  </Button>
                 </div>
               </CardHeader>
               <CardContent className="space-y-4">
@@ -343,9 +335,7 @@ export function ProfileScreen() {
                 <div className="space-y-2">
                   <Label>Expected Graduation</Label>
                   <Input value={profileData.expectedGraduation} disabled />
-                  <p className="text-xs text-muted-foreground">
-                    Based on 4-year Computer Science program
-                  </p>
+                  <p className="text-xs text-muted-foreground">Based on 4-year Computer Science program</p>
                 </div>
               </CardContent>
             </Card>
@@ -366,29 +356,9 @@ export function ProfileScreen() {
                             {semester.courses.length} courses • {semester.credits} units
                           </p>
                         </div>
-                        <Badge variant={semester.gpa === 'Awaiting' ? 'secondary' : 'outline'}>
-                          {semester.gpa === 'Awaiting' ? 'Awaiting GPA' : `GPA: ${semester.gpa}`}
+                        <Badge variant={semester.gpa === "Awaiting" ? "secondary" : "outline"}>
+                          {semester.gpa === "Awaiting" ? "Awaiting GPA" : `GPA: ${semester.gpa}`}
                         </Badge>
-                      </div>
-                      
-                      <div className="space-y-2">
-                        {semester.courses.map((course, courseIndex) => (
-                          <div key={courseIndex} className="flex items-center justify-between text-sm">
-                            <div className="flex-1">
-                              <span className="font-medium">{course.code}</span>
-                              <span className="text-muted-foreground ml-2">{course.title}</span>
-                            </div>
-                            <div className="flex items-center space-x-2">
-                              <span className="text-muted-foreground">{course.units} units</span>
-                              <Badge 
-                                variant={course.grade === 'Pending' ? 'secondary' : 'outline'}
-                                className="text-xs"
-                              >
-                                {course.grade}
-                              </Badge>
-                            </div>
-                          </div>
-                        ))}
                       </div>
                     </div>
                   ))}
@@ -419,7 +389,7 @@ export function ProfileScreen() {
                     <Switch
                       id="emailAssignments"
                       checked={notifications.emailAssignments}
-                      onCheckedChange={(checked) => setNotifications(prev => ({ ...prev, emailAssignments: checked }))}
+                      onCheckedChange={(checked) => setNotifications((prev) => ({ ...prev, emailAssignments: checked }))}
                     />
                   </div>
                   <div className="flex items-center justify-between">
@@ -430,7 +400,7 @@ export function ProfileScreen() {
                     <Switch
                       id="emailGrades"
                       checked={notifications.emailGrades}
-                      onCheckedChange={(checked) => setNotifications(prev => ({ ...prev, emailGrades: checked }))}
+                      onCheckedChange={(checked) => setNotifications((prev) => ({ ...prev, emailGrades: checked }))}
                     />
                   </div>
                   <div className="flex items-center justify-between">
@@ -441,7 +411,7 @@ export function ProfileScreen() {
                     <Switch
                       id="emailAnnouncements"
                       checked={notifications.emailAnnouncements}
-                      onCheckedChange={(checked) => setNotifications(prev => ({ ...prev, emailAnnouncements: checked }))}
+                      onCheckedChange={(checked) => setNotifications((prev) => ({ ...prev, emailAnnouncements: checked }))}
                     />
                   </div>
                 </div>
@@ -474,7 +444,7 @@ export function ProfileScreen() {
                 <Switch
                   id="profileVisible"
                   checked={privacy.profileVisible}
-                  onCheckedChange={(checked) => setPrivacy(prev => ({ ...prev, profileVisible: checked }))}
+                  onCheckedChange={(checked) => setPrivacy((prev) => ({ ...prev, profileVisible: checked }))}
                 />
               </div>
               <div className="flex items-center justify-between">
@@ -485,7 +455,7 @@ export function ProfileScreen() {
                 <Switch
                   id="gradesVisible"
                   checked={privacy.gradesVisible}
-                  onCheckedChange={(checked) => setPrivacy(prev => ({ ...prev, gradesVisible: checked }))}
+                  onCheckedChange={(checked) => setPrivacy((prev) => ({ ...prev, gradesVisible: checked }))}
                 />
               </div>
               <div className="flex items-center justify-between">
@@ -496,7 +466,7 @@ export function ProfileScreen() {
                 <Switch
                   id="scheduleVisible"
                   checked={privacy.scheduleVisible}
-                  onCheckedChange={(checked) => setPrivacy(prev => ({ ...prev, scheduleVisible: checked }))}
+                  onCheckedChange={(checked) => setPrivacy((prev) => ({ ...prev, scheduleVisible: checked }))}
                 />
               </div>
               <div className="flex items-center justify-between">
@@ -507,7 +477,7 @@ export function ProfileScreen() {
                 <Switch
                   id="contactVisible"
                   checked={privacy.contactVisible}
-                  onCheckedChange={(checked) => setPrivacy(prev => ({ ...prev, contactVisible: checked }))}
+                  onCheckedChange={(checked) => setPrivacy((prev) => ({ ...prev, contactVisible: checked }))}
                 />
               </div>
             </CardContent>
@@ -537,9 +507,7 @@ export function ProfileScreen() {
                     <DialogContent className="sm:max-w-[425px]">
                       <DialogHeader>
                         <DialogTitle>Change Password</DialogTitle>
-                        <DialogDescription>
-                          Enter your current password and choose a new one.
-                        </DialogDescription>
+                        <DialogDescription>Enter your current password and choose a new one.</DialogDescription>
                       </DialogHeader>
                       <div className="grid gap-4 py-4">
                         <div className="space-y-2">
@@ -548,7 +516,7 @@ export function ProfileScreen() {
                             id="oldPassword"
                             type="password"
                             value={passwordData.oldPassword}
-                            onChange={(e) => setPasswordData(prev => ({ ...prev, oldPassword: e.target.value }))}
+                            onChange={(e) => setPasswordData((prev) => ({ ...prev, oldPassword: e.target.value }))}
                           />
                         </div>
                         <div className="space-y-2">
@@ -557,7 +525,7 @@ export function ProfileScreen() {
                             id="newPassword"
                             type="password"
                             value={passwordData.newPassword}
-                            onChange={(e) => setPasswordData(prev => ({ ...prev, newPassword: e.target.value }))}
+                            onChange={(e) => setPasswordData((prev) => ({ ...prev, newPassword: e.target.value }))}
                           />
                         </div>
                         <div className="space-y-2">
@@ -566,7 +534,7 @@ export function ProfileScreen() {
                             id="confirmPassword"
                             type="password"
                             value={passwordData.confirmPassword}
-                            onChange={(e) => setPasswordData(prev => ({ ...prev, confirmPassword: e.target.value }))}
+                            onChange={(e) => setPasswordData((prev) => ({ ...prev, confirmPassword: e.target.value }))}
                           />
                         </div>
                       </div>
@@ -578,9 +546,7 @@ export function ProfileScreen() {
                       </DialogFooter>
                     </DialogContent>
                   </Dialog>
-                  <p className="text-sm text-muted-foreground">
-                    Last changed: 2 months ago
-                  </p>
+                  <p className="text-sm text-muted-foreground">Last changed: 2 months ago</p>
                 </div>
               </div>
 
@@ -589,9 +555,7 @@ export function ProfileScreen() {
               <div>
                 <h4 className="font-medium mb-4">Two-Factor Authentication</h4>
                 <div className="space-y-3">
-                  <p className="text-sm text-muted-foreground">
-                    Add an extra layer of security to your account
-                  </p>
+                  <p className="text-sm text-muted-foreground">Add an extra layer of security to your account</p>
                   <Button variant="outline">
                     <Shield className="h-4 w-4 mr-2" />
                     Enable 2FA
@@ -632,9 +596,7 @@ export function ProfileScreen() {
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Confirm Changes</AlertDialogTitle>
-            <AlertDialogDescription>
-              Are you sure you want to {confirmAction}? This action cannot be undone.
-            </AlertDialogDescription>
+            <AlertDialogDescription>Are you sure you want to {confirmAction}? This action cannot be undone.</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>

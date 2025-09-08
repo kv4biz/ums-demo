@@ -1,38 +1,68 @@
-import React from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
-import { Button } from './ui/button';
-import { Badge } from './ui/badge';
-import { Progress } from './ui/progress';
-import { ImageWithFallback } from './figma/ImageWithFallback';
-import { 
-  BookOpen, 
-  Calendar, 
-  Clock, 
-  TrendingUp,
-  Users,
-  Award,
-  AlertCircle
-} from 'lucide-react';
+import { useState } from "react";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./ui/card";
+import { Button } from "./ui/button";
+import { Badge } from "./ui/badge";
+import { Progress } from "./ui/progress";
+import { BookOpen, Calendar, Clock, TrendingUp, Award, AlertCircle } from "lucide-react";
 
 export function DashboardScreen() {
   const quickStats = [
-    { title: 'Enrolled Courses', value: '6', icon: BookOpen, color: 'text-blue-600' },
-    { title: 'Upcoming Assignments', value: '4', icon: Clock, color: 'text-orange-600' },
-    { title: 'Current GPA', value: '3.75', icon: TrendingUp, color: 'text-green-600' },
-    { title: 'Credits Completed', value: '45', icon: Award, color: 'text-purple-600' },
+    { title: "Enrolled Courses", value: "7", icon: BookOpen, color: "text-blue-600" },
+    { title: "Upcoming Assignments", value: "4", icon: Clock, color: "text-orange-600" },
+    { title: "Cumulative GPA", value: "3.7", icon: TrendingUp, color: "text-green-600" },
+    { title: "Credits Completed", value: "56", icon: Award, color: "text-purple-600" },
   ];
 
-  const recentCourses = [
-    { id: 1, name: 'Advanced Mathematics', code: 'MATH301', progress: 75, instructor: 'Dr. Smith' },
-    { id: 2, name: 'Computer Science Fundamentals', code: 'CS101', progress: 90, instructor: 'Prof. Johnson' },
-    { id: 3, name: 'Physics II', code: 'PHYS202', progress: 60, instructor: 'Dr. Williams' },
+  // 200L Second Semester (from academic history)
+  const allCourses = [
+    { id: 1, name: "Peace & Conflict Resolution", code: "GST202", progress: 70, instructor: "Dr. Musa" },
+    { id: 2, name: "Mathematical Methods II", code: "MTH202", progress: 82, instructor: "Prof. Bello" },
+    { id: 3, name: "Computer Programming II (OOP)", code: "CSC202", progress: 88, instructor: "Dr. Okafor" },
+    { id: 4, name: "Data Structures & Algorithms", code: "CSC204", progress: 92, instructor: "Dr. Akinwale" },
+    { id: 5, name: "Computer Organization & Architecture", code: "CSC206", progress: 85, instructor: "Prof. Ibrahim" },
+    { id: 6, name: "Operating Systems", code: "CSC208", progress: 90, instructor: "Dr. Chukwu" },
+    { id: 7, name: "Probability II / Statistics", code: "STA222", progress: 78, instructor: "Dr. Hassan" },
   ];
+
+  // Show only 4 courses first
+  const [showAll, setShowAll] = useState(false);
+  const displayedCourses = showAll ? allCourses : allCourses.slice(0, 4);
 
   const upcomingEvents = [
-    { title: 'Mathematics Quiz', date: 'Today, 2:00 PM', type: 'quiz' },
-    { title: 'CS Assignment Due', date: 'Tomorrow, 11:59 PM', type: 'assignment' },
-    { title: 'Physics Lab', date: 'Friday, 10:00 AM', type: 'lab' },
-    { title: 'Office Hours - Dr. Smith', date: 'Monday, 3:00 PM', type: 'meeting' },
+    { title: "Mathematics Quiz", date: "Today, 2:00 PM", type: "quiz" },
+    { title: "Physics Lab", date: "Friday, 10:00 AM", type: "lab" },
+    { title: "Office Hours - Dr. Smith", date: "Monday, 3:00 PM", type: "meeting" },
+  ];
+
+  const recentActivity = [
+    {
+      title: "Assignment submitted successfully",
+      details: "CSC202 - OOP Project • 2 hours ago",
+      icon: Award,
+      color: "text-green-600",
+      bg: "bg-green-100",
+    },
+    {
+      title: "New course material available",
+      details: "CSC204 - Lecture Notes • 1 day ago",
+      icon: BookOpen,
+      color: "text-blue-600",
+      bg: "bg-blue-100",
+    },
+    {
+      title: "Grade updated",
+      details: "MTH202 - Quiz 2: A • 2 days ago",
+      icon: AlertCircle,
+      color: "text-orange-600",
+      bg: "bg-orange-100",
+    },
+    {
+      title: "Attended seminar",
+      details: "AI in Education • 3 days ago",
+      icon: Calendar,
+      color: "text-purple-600",
+      bg: "bg-purple-100",
+    },
   ];
 
   return (
@@ -70,31 +100,6 @@ export function DashboardScreen() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Current Courses */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Current Courses</CardTitle>
-            <CardDescription>Your enrolled courses and progress</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            {recentCourses.map((course) => (
-              <div key={course.id} className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="font-medium">{course.name}</p>
-                    <p className="text-sm text-muted-foreground">{course.code} • {course.instructor}</p>
-                  </div>
-                  <Badge variant="secondary">{course.progress}%</Badge>
-                </div>
-                <Progress value={course.progress} className="h-2" />
-              </div>
-            ))}
-            <Button variant="outline" className="w-full mt-4">
-              View All Courses
-            </Button>
-          </CardContent>
-        </Card>
-
         {/* Upcoming Events */}
         <Card>
           <CardHeader>
@@ -114,50 +119,58 @@ export function DashboardScreen() {
                 </Badge>
               </div>
             ))}
-            <Button variant="outline" className="w-full mt-4">
-              <Calendar className="h-4 w-4 mr-2" />
-              View Full Calendar
-            </Button>
+          </CardContent>
+        </Card>
+
+        {/* Recent Activity */}
+        <Card>
+          <CardHeader>
+            <CardTitle>Recent Activity</CardTitle>
+            <CardDescription>Your latest academic activities</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {recentActivity.map((activity, index) => {
+              const Icon = activity.icon;
+              return (
+                <div key={index} className="flex items-center space-x-4">
+                  <div className={`h-10 w-10 rounded-full ${activity.bg} flex items-center justify-center`}>
+                    <Icon className={`h-5 w-5 ${activity.color}`} />
+                  </div>
+                  <div className="flex-1">
+                    <p className="font-medium">{activity.title}</p>
+                    <p className="text-sm text-muted-foreground">{activity.details}</p>
+                  </div>
+                </div>
+              );
+            })}
           </CardContent>
         </Card>
       </div>
 
-      {/* Recent Activity */}
+      {/* Current Courses (moved to last card) */}
       <Card>
         <CardHeader>
-          <CardTitle>Recent Activity</CardTitle>
-          <CardDescription>Your latest academic activities</CardDescription>
+          <CardTitle>Current Courses</CardTitle>
+          <CardDescription>Your enrolled courses and progress</CardDescription>
         </CardHeader>
-        <CardContent>
-          <div className="space-y-4">
-            <div className="flex items-center space-x-4">
-              <div className="h-10 w-10 rounded-full bg-green-100 flex items-center justify-center">
-                <Award className="h-5 w-5 text-green-600" />
+        <CardContent className="space-y-4">
+          {displayedCourses.map((course) => (
+            <div key={course.id} className="space-y-2">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="font-medium">{course.name}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {course.code} • {course.instructor}
+                  </p>
+                </div>
+                <Badge variant="secondary">{course.progress}%</Badge>
               </div>
-              <div className="flex-1">
-                <p className="font-medium">Assignment submitted successfully</p>
-                <p className="text-sm text-muted-foreground">CS101 - Data Structures Project • 2 hours ago</p>
-              </div>
+              <Progress value={course.progress} className="h-2" />
             </div>
-            <div className="flex items-center space-x-4">
-              <div className="h-10 w-10 rounded-full bg-blue-100 flex items-center justify-center">
-                <BookOpen className="h-5 w-5 text-blue-600" />
-              </div>
-              <div className="flex-1">
-                <p className="font-medium">New course material available</p>
-                <p className="text-sm text-muted-foreground">MATH301 - Chapter 8 Notes • 1 day ago</p>
-              </div>
-            </div>
-            <div className="flex items-center space-x-4">
-              <div className="h-10 w-10 rounded-full bg-orange-100 flex items-center justify-center">
-                <AlertCircle className="h-5 w-5 text-orange-600" />
-              </div>
-              <div className="flex-1">
-                <p className="font-medium">Grade updated</p>
-                <p className="text-sm text-muted-foreground">PHYS202 - Lab Report #3: B+ • 2 days ago</p>
-              </div>
-            </div>
-          </div>
+          ))}
+          <Button variant="outline" className="w-full mt-4" onClick={() => setShowAll(!showAll)}>
+            {showAll ? "Show Less" : "View All Courses"}
+          </Button>
         </CardContent>
       </Card>
     </div>

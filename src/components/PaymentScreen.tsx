@@ -1,19 +1,19 @@
-import React, { useState } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
-import { Button } from './ui/button';
-import { Badge } from './ui/badge';
-import { Input } from './ui/input';
-import { Label } from './ui/label';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from './ui/dialog';
-import { RadioGroup, RadioGroupItem } from './ui/radio-group';
-import { Separator } from './ui/separator';
-import { 
-  CreditCard, 
-  DollarSign, 
-  Download, 
+import React, { useState } from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
+import { Button } from "./ui/button";
+import { Badge } from "./ui/badge";
+import { Input } from "./ui/input";
+import { Label } from "./ui/label";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "./ui/table";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "./ui/dialog";
+import { RadioGroup, RadioGroupItem } from "./ui/radio-group";
+import { Separator } from "./ui/separator";
+import {
+  CreditCard,
+  DollarSign,
+  Download,
   Calendar,
   CheckCircle,
   Clock,
@@ -22,214 +22,214 @@ import {
   Receipt,
   Wallet,
   Building,
-  Smartphone
-} from 'lucide-react';
+  Smartphone,
+} from "lucide-react";
 
 export function PaymentScreen() {
-  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState('card');
+  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState("card");
   const [selectedFee, setSelectedFee] = useState<any>(null);
   const [isPaymentDialogOpen, setIsPaymentDialogOpen] = useState(false);
 
   // Mock payment data for 200 level CS student (Second Semester 2024/2025)
   const paymentSummary = {
-    totalPaid: 287500.00,
-    totalOutstanding: 175000.00,
-    nextDueDate: '2025-02-28',
-    totalBalance: 462500.00
+    totalPaid: 290500.0, // Paid so far
+    totalOutstanding: 172000.0, // Pending this semester
+    nextDueDate: "2025-02-28",
+    totalBalance: 462500.0, // Lifetime student balance including past + present
   };
 
   const outstandingFees = [
     {
       id: 1,
-      type: 'School Fee',
-      semester: '2nd Semester 2024/2025',
-      amount: 125000.00,
-      dueDate: '2025-02-28',
-      status: 'pending'
+      type: "School Fee",
+      semester: "2nd Semester 2024/2025",
+      amount: 125000.0,
+      dueDate: "2025-02-28",
+      status: "pending",
     },
     {
       id: 2,
-      type: 'Faculty Fee',
-      semester: '2nd Semester 2024/2025',
-      amount: 15000.00,
-      dueDate: '2025-03-15',
-      status: 'pending'
+      type: "Faculty Fee",
+      semester: "2nd Semester 2024/2025",
+      amount: 15000.0,
+      dueDate: "2025-03-15",
+      status: "pending",
     },
     {
       id: 3,
-      type: 'Laboratory Fee',
-      semester: '2nd Semester 2024/2025',
-      amount: 10000.00,
-      dueDate: '2025-03-20',
-      status: 'pending'
+      type: "Laboratory Fee",
+      semester: "2nd Semester 2024/2025",
+      amount: 10000.0,
+      dueDate: "2025-03-20",
+      status: "pending",
     },
     {
       id: 4,
-      type: 'Library Fee',
-      semester: '2nd Semester 2024/2025',
-      amount: 5000.00,
-      dueDate: '2025-03-25',
-      status: 'pending'
+      type: "Library Fee",
+      semester: "2nd Semester 2024/2025",
+      amount: 5000.0,
+      dueDate: "2025-03-25",
+      status: "pending",
     },
     {
       id: 5,
-      type: 'Computer Science Departmental Fee',
-      semester: '2nd Semester 2024/2025',
-      amount: 8000.00,
-      dueDate: '2025-03-10',
-      status: 'pending'
+      type: "Computer Science Departmental Fee",
+      semester: "2nd Semester 2024/2025",
+      amount: 8000.0,
+      dueDate: "2025-03-10",
+      status: "pending",
     },
     {
       id: 6,
-      type: 'Student Union Fee',
-      semester: '2nd Semester 2024/2025',
-      amount: 3000.00,
-      dueDate: '2025-03-05',
-      status: 'pending'
+      type: "Student Union Fee",
+      semester: "2nd Semester 2024/2025",
+      amount: 3000.0,
+      dueDate: "2025-03-05",
+      status: "pending",
     },
     {
       id: 7,
-      type: 'Sports/Medical Fee',
-      semester: '2nd Semester 2024/2025',
-      amount: 4000.00,
-      dueDate: '2025-03-30',
-      status: 'pending'
-    }
+      type: "Sports/Medical Fee",
+      semester: "2nd Semester 2024/2025",
+      amount: 4000.0,
+      dueDate: "2025-03-30",
+      status: "pending",
+    },
   ];
 
   const paymentHistory = [
     {
-      id: 'UMS/2024/001',
-      type: 'School Fee',
-      semester: '1st Semester 2024/2025',
-      amount: 125000.00,
-      date: '2024-10-15',
-      method: 'Paystack',
-      status: 'completed',
-      receipt: 'REC-UMS-2024-001'
+      id: "UMS/2024/001",
+      type: "School Fee",
+      semester: "1st Semester 2024/2025",
+      amount: 125000.0,
+      date: "2024-10-15",
+      method: "Paystack",
+      status: "completed",
+      receipt: "REC-UMS-2024-001",
     },
     {
-      id: 'UMS/2024/002',
-      type: 'Faculty Fee',
-      semester: '1st Semester 2024/2025',
-      amount: 15000.00,
-      date: '2024-10-20',
-      method: 'Bank Transfer',
-      status: 'completed',
-      receipt: 'REC-UMS-2024-002'
+      id: "UMS/2024/002",
+      type: "Faculty Fee",
+      semester: "1st Semester 2024/2025",
+      amount: 15000.0,
+      date: "2024-10-20",
+      method: "Bank Transfer",
+      status: "completed",
+      receipt: "REC-UMS-2024-002",
     },
     {
-      id: 'UMS/2024/003',
-      type: 'Laboratory Fee',
-      semester: '1st Semester 2024/2025',
-      amount: 10000.00,
-      date: '2024-10-25',
-      method: 'Paystack',
-      status: 'completed',
-      receipt: 'REC-UMS-2024-003'
+      id: "UMS/2024/003",
+      type: "Laboratory Fee",
+      semester: "1st Semester 2024/2025",
+      amount: 10000.0,
+      date: "2024-10-25",
+      method: "Paystack",
+      status: "completed",
+      receipt: "REC-UMS-2024-003",
     },
     {
-      id: 'UMS/2024/004',
-      type: 'Library Fee',
-      semester: '1st Semester 2024/2025',
-      amount: 5000.00,
-      date: '2024-11-01',
-      method: 'Bank Transfer',
-      status: 'completed',
-      receipt: 'REC-UMS-2024-004'
+      id: "UMS/2024/004",
+      type: "Library Fee",
+      semester: "1st Semester 2024/2025",
+      amount: 5000.0,
+      date: "2024-11-01",
+      method: "Bank Transfer",
+      status: "completed",
+      receipt: "REC-UMS-2024-004",
     },
     {
-      id: 'UMS/2024/005',
-      type: 'Computer Science Departmental Fee',
-      semester: '1st Semester 2024/2025',
-      amount: 8000.00,
-      date: '2024-11-05',
-      method: 'Paystack',
-      status: 'completed',
-      receipt: 'REC-UMS-2024-005'
+      id: "UMS/2024/005",
+      type: "Computer Science Departmental Fee",
+      semester: "1st Semester 2024/2025",
+      amount: 8000.0,
+      date: "2024-11-05",
+      method: "Paystack",
+      status: "completed",
+      receipt: "REC-UMS-2024-005",
     },
     {
-      id: 'UMS/2024/006',
-      type: 'Student Union Fee',
-      semester: '1st Semester 2024/2025',
-      amount: 3000.00,
-      date: '2024-11-10',
-      method: 'Cash Payment',
-      status: 'completed',
-      receipt: 'REC-UMS-2024-006'
+      id: "UMS/2024/006",
+      type: "Student Union Fee",
+      semester: "1st Semester 2024/2025",
+      amount: 3000.0,
+      date: "2024-11-10",
+      method: "Cash Payment",
+      status: "completed",
+      receipt: "REC-UMS-2024-006",
     },
     {
-      id: 'UMS/2024/007',
-      type: 'Sports/Medical Fee',
-      semester: '1st Semester 2024/2025',
-      amount: 4000.00,
-      date: '2024-11-15',
-      method: 'Paystack',
-      status: 'completed',
-      receipt: 'REC-UMS-2024-007'
+      id: "UMS/2024/007",
+      type: "Sports/Medical Fee",
+      semester: "1st Semester 2024/2025",
+      amount: 4000.0,
+      date: "2024-11-15",
+      method: "Paystack",
+      status: "completed",
+      receipt: "REC-UMS-2024-007",
     },
     {
-      id: 'UMS/2024/008',
-      type: 'Acceptance Fee',
-      semester: 'Registration 2023/2024',
-      amount: 25000.00,
-      date: '2023-10-01',
-      method: 'Bank Transfer',
-      status: 'completed',
-      receipt: 'REC-UMS-2023-001'
+      id: "UMS/2023/008",
+      type: "Acceptance Fee",
+      semester: "Registration 2023/2024",
+      amount: 25000.0,
+      date: "2023-10-01",
+      method: "Bank Transfer",
+      status: "completed",
+      receipt: "REC-UMS-2023-001",
     },
     {
-      id: 'UMS/2024/009',
-      type: 'Registration Fee',
-      semester: '200 Level 2024/2025',
-      amount: 15000.00,
-      date: '2024-09-15',
-      method: 'Paystack',
-      status: 'completed',
-      receipt: 'REC-UMS-2024-009'
+      id: "UMS/2024/009",
+      type: "Registration Fee",
+      semester: "200 Level 2024/2025",
+      amount: 15000.0,
+      date: "2024-09-15",
+      method: "Paystack",
+      status: "completed",
+      receipt: "REC-UMS-2024-009",
     },
     {
-      id: 'UMS/2024/010',
-      type: 'Course Form Fee',
-      semester: '2nd Semester 2024/2025',
-      amount: 2500.00,
-      date: '2025-01-10',
-      method: 'Paystack',
-      status: 'completed',
-      receipt: 'REC-UMS-2025-001'
-    }
+      id: "UMS/2025/010",
+      type: "Course Form Fee",
+      semester: "2nd Semester 2024/2025",
+      amount: 2500.0,
+      date: "2025-01-10",
+      method: "Paystack",
+      status: "completed",
+      receipt: "REC-UMS-2025-001",
+    },
   ];
 
   const paymentMethods = [
     {
-      id: 'paystack',
-      name: 'Paystack (Card/Transfer)',
+      id: "paystack",
+      name: "Paystack (Card/Transfer)",
       icon: CreditCard,
-      description: 'Secure online payment with Visa, MasterCard, Verve or Bank Transfer'
+      description: "Secure online payment with Visa, MasterCard, Verve or Bank Transfer",
     },
     {
-      id: 'bank',
-      name: 'Bank Transfer',
+      id: "bank",
+      name: "Bank Transfer",
       icon: Building,
-      description: 'Direct transfer to university account (GTBank, FirstBank, UBA, etc.)'
+      description: "Direct transfer to university account (GTBank, FirstBank, UBA, etc.)",
     },
     {
-      id: 'ussd',
-      name: 'USSD Payment',
+      id: "ussd",
+      name: "USSD Payment",
       icon: Smartphone,
-      description: 'Pay with *737# (GTBank), *894# (FirstBank), *919# (UBA)'
-    }
+      description: "Pay with *737# (GTBank), *894# (FirstBank), *919# (UBA)",
+    },
   ];
 
   const getStatusBadge = (status: string) => {
     switch (status) {
-      case 'completed':
+      case "completed":
         return <Badge className="bg-green-100 text-green-800 hover:bg-green-100">Completed</Badge>;
-      case 'pending':
+      case "pending":
         return <Badge className="bg-yellow-100 text-yellow-800 hover:bg-yellow-100">Pending</Badge>;
-      case 'overdue':
+      case "overdue":
         return <Badge className="bg-red-100 text-red-800 hover:bg-red-100">Overdue</Badge>;
-      case 'processing':
+      case "processing":
         return <Badge className="bg-blue-100 text-blue-800 hover:bg-blue-100">Processing</Badge>;
       default:
         return <Badge variant="secondary">Unknown</Badge>;
@@ -238,11 +238,11 @@ export function PaymentScreen() {
 
   const getStatusIcon = (status: string) => {
     switch (status) {
-      case 'completed':
+      case "completed":
         return <CheckCircle className="h-4 w-4 text-green-600" />;
-      case 'pending':
+      case "pending":
         return <Clock className="h-4 w-4 text-yellow-600" />;
-      case 'overdue':
+      case "overdue":
         return <AlertCircle className="h-4 w-4 text-red-600" />;
       default:
         return null;
@@ -250,9 +250,9 @@ export function PaymentScreen() {
   };
 
   const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat('en-NG', {
-      style: 'currency',
-      currency: 'NGN'
+    return new Intl.NumberFormat("en-NG", {
+      style: "currency",
+      currency: "NGN",
     }).format(amount);
   };
 
@@ -262,11 +262,11 @@ export function PaymentScreen() {
   };
 
   const processPayment = () => {
-    if (selectedPaymentMethod === 'paystack') {
+    if (selectedPaymentMethod === "paystack") {
       // Mock Paystack integration
       const paystackUrl = `https://checkout.paystack.com/v2/checkout.js`;
-      console.log('Redirecting to Paystack for payment of:', formatCurrency(selectedFee.amount));
-      
+      console.log("Redirecting to Paystack for payment of:", formatCurrency(selectedFee.amount));
+
       // In real implementation, you would initialize Paystack here
       // PaystackPop.setup({
       //   key: 'pk_test_your_paystack_public_key',
@@ -281,13 +281,13 @@ export function PaymentScreen() {
       //     // Handle payment cancellation
       //   }
       // }).openIframe();
-      
+
       alert(`Redirecting to Paystack for ${formatCurrency(selectedFee.amount)} payment...`);
     } else {
-      console.log('Processing payment for:', selectedFee);
-      console.log('Payment method:', selectedPaymentMethod);
+      console.log("Processing payment for:", selectedFee);
+      console.log("Payment method:", selectedPaymentMethod);
     }
-    
+
     setIsPaymentDialogOpen(false);
     setSelectedFee(null);
   };
@@ -317,9 +317,7 @@ export function PaymentScreen() {
               <span className="text-sm text-muted-foreground">Total Paid</span>
             </div>
             <div className="mt-2">
-              <div className="text-2xl font-semibold text-green-600">
-                {formatCurrency(paymentSummary.totalPaid)}
-              </div>
+              <div className="text-2xl font-semibold text-green-600">{formatCurrency(paymentSummary.totalPaid)}</div>
             </div>
           </CardContent>
         </Card>
@@ -331,9 +329,7 @@ export function PaymentScreen() {
               <span className="text-sm text-muted-foreground">Outstanding</span>
             </div>
             <div className="mt-2">
-              <div className="text-2xl font-semibold text-red-600">
-                {formatCurrency(paymentSummary.totalOutstanding)}
-              </div>
+              <div className="text-2xl font-semibold text-red-600">{formatCurrency(paymentSummary.totalOutstanding)}</div>
             </div>
           </CardContent>
         </Card>
@@ -357,9 +353,7 @@ export function PaymentScreen() {
               <span className="text-sm text-muted-foreground">Total Balance</span>
             </div>
             <div className="mt-2">
-              <div className="text-2xl font-semibold">
-                {formatCurrency(paymentSummary.totalBalance)}
-              </div>
+              <div className="text-2xl font-semibold">{formatCurrency(paymentSummary.totalBalance)}</div>
             </div>
           </CardContent>
         </Card>
@@ -410,10 +404,7 @@ export function PaymentScreen() {
                         </div>
                       </TableCell>
                       <TableCell>
-                        <Button
-                          size="sm"
-                          onClick={() => handlePayment(fee)}
-                        >
+                        <Button size="sm" onClick={() => handlePayment(fee)}>
                           Pay Now
                         </Button>
                       </TableCell>
@@ -543,7 +534,7 @@ export function PaymentScreen() {
           <DialogHeader>
             <DialogTitle>Make Payment</DialogTitle>
           </DialogHeader>
-          
+
           {selectedFee && (
             <div className="space-y-4">
               {/* Payment Details */}
@@ -587,7 +578,7 @@ export function PaymentScreen() {
               </div>
 
               {/* Payment Form */}
-              {selectedPaymentMethod === 'paystack' && (
+              {selectedPaymentMethod === "paystack" && (
                 <div className="space-y-3">
                   <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg">
                     <div className="flex items-center space-x-2 mb-2">
@@ -595,16 +586,16 @@ export function PaymentScreen() {
                       <span className="text-sm font-medium text-blue-800">Paystack Secure Payment</span>
                     </div>
                     <p className="text-xs text-blue-700">
-                      You'll be redirected to Paystack's secure payment page to complete your transaction.
-                      Accepted: Visa, MasterCard, Verve, Bank Transfer, USSD
+                      You'll be redirected to Paystack's secure payment page to complete your transaction. Accepted: Visa, MasterCard, Verve, Bank
+                      Transfer, USSD
                     </p>
                   </div>
-                  
+
                   <div className="space-y-2">
                     <Label htmlFor="email">Email Address</Label>
                     <Input id="email" type="email" placeholder="your.email@example.com" defaultValue="adebayo.john@student.ums.edu.ng" />
                   </div>
-                  
+
                   <div className="space-y-2">
                     <Label htmlFor="phone">Phone Number</Label>
                     <Input id="phone" placeholder="+234 801 234 5678" />
@@ -612,38 +603,52 @@ export function PaymentScreen() {
                 </div>
               )}
 
-              {selectedPaymentMethod === 'bank' && (
+              {selectedPaymentMethod === "bank" && (
                 <div className="space-y-3">
                   <div className="p-3 bg-green-50 border border-green-200 rounded-lg">
                     <h4 className="font-medium text-green-800 mb-2">Bank Transfer Details</h4>
                     <div className="space-y-2 text-sm text-green-700">
-                      <div><strong>Bank:</strong> First Bank of Nigeria</div>
-                      <div><strong>Account Name:</strong> University Management System</div>
-                      <div><strong>Account Number:</strong> 2034567890</div>
-                      <div><strong>Sort Code:</strong> 011151003</div>
-                      <div><strong>Reference:</strong> UMS/CS/200/2025/{selectedFee?.id}</div>
+                      <div>
+                        <strong>Bank:</strong> First Bank of Nigeria
+                      </div>
+                      <div>
+                        <strong>Account Name:</strong> University Management System
+                      </div>
+                      <div>
+                        <strong>Account Number:</strong> 2034567890
+                      </div>
+                      <div>
+                        <strong>Sort Code:</strong> 011151003
+                      </div>
+                      <div>
+                        <strong>Reference:</strong> UMS/CS/200/2025/{selectedFee?.id}
+                      </div>
                     </div>
                   </div>
-                  <p className="text-xs text-muted-foreground">
-                    After transfer, upload your payment receipt for verification.
-                  </p>
+                  <p className="text-xs text-muted-foreground">After transfer, upload your payment receipt for verification.</p>
                 </div>
               )}
 
-              {selectedPaymentMethod === 'ussd' && (
+              {selectedPaymentMethod === "ussd" && (
                 <div className="space-y-3">
                   <div className="p-3 bg-purple-50 border border-purple-200 rounded-lg">
                     <h4 className="font-medium text-purple-800 mb-2">USSD Payment Codes</h4>
                     <div className="space-y-2 text-sm text-purple-700">
-                      <div><strong>GTBank:</strong> *737*1*Amount*ACCT# (2034567890)</div>
-                      <div><strong>FirstBank:</strong> *894*Amount*2034567890#</div>
-                      <div><strong>UBA:</strong> *919*4*Amount#</div>
-                      <div><strong>Access Bank:</strong> *901*000*Amount*2034567890#</div>
+                      <div>
+                        <strong>GTBank:</strong> *737*1*Amount*ACCT# (2034567890)
+                      </div>
+                      <div>
+                        <strong>FirstBank:</strong> *894*Amount*2034567890#
+                      </div>
+                      <div>
+                        <strong>UBA:</strong> *919*4*Amount#
+                      </div>
+                      <div>
+                        <strong>Access Bank:</strong> *901*000*Amount*2034567890#
+                      </div>
                     </div>
                   </div>
-                  <p className="text-xs text-muted-foreground">
-                    Follow the prompts on your phone to complete the payment.
-                  </p>
+                  <p className="text-xs text-muted-foreground">Follow the prompts on your phone to complete the payment.</p>
                 </div>
               )}
 
